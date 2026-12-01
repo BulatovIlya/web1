@@ -2,12 +2,10 @@ function pickPropArray(arr, prop) {
   let res = [];
 
   for (let i = 0; i < arr.length; i++) {
-    let obj = arr[i];
-    if (obj[prop] !== undefined) {
-      res.push(obj[prop]); 
+    if (arr[i][prop] !== undefined) {
+      res.push(arr[i][prop]); 
     }
   }
-
   return res;
 }
 
@@ -20,5 +18,4 @@ const students = [
   { age: 40 },
 ];
 
-const result = pickPropArray(students, 'name');
-console.log(result); 
+console.log(pickPropArray(students, 'name')); 
