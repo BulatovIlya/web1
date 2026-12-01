@@ -2,7 +2,7 @@ function pickPropArray(arr, prop) {
   let res = [];
 
   for (let i = 0; i < arr.length; i++) {
-    if (arr[i][prop] !== undefined) {
+    if (arr[i][prop] != null) {
       res.push(arr[i][prop]); 
     }
   }
