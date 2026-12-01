@@ -1,22 +1,18 @@
+// Напишите функцию spinWords, которая принимает строку из одного или
+// нескольких слов и возвращает ту же строку, но с перевернутыми
+// словами из пяти или более букв.
+
 function spinWords(str) {
-  let words = str.split(' '); 
-  let resultWords = [];
+  const result = [];
 
-  for (let i = 0; i < words.length; i++) {
-    let word = words[i];
-
+  for (const word of str.split(' ')) {
     if (word.length >= 5) {
-      let reversedWord = '';
-      for (let j = word.length - 1; j >= 0; j--) {
-        reversedWord = reversedWord + word[j];
-      }
-      resultWords.push(reversedWord);
+      result.push(word.split('').reverse().join(''));
     } else {
-      resultWords.push(word);
+      result.push(word);
     }
   }
-
-  return resultWords.join(' '); 
+  return result.join(' ');
 }
 
 const result1 = spinWords("Привет от Legacy");

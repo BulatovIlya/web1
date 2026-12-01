@@ -1,6 +1,10 @@
+
+//Написать функцию pickPropArray, которая принимает 2 аргумента -
+//массив с объектами и свойство объекта. На выходе должен получиться
+//массив со значениями объектов по заданному свойству, если такое
+//свойство есть в этом объекте
 function pickPropArray(arr, prop) {
   let res = [];
-
   for (let i = 0; i < arr.length; i++) {
     if (arr[i][prop] != null) {
       res.push(arr[i][prop]); 
@@ -18,4 +22,5 @@ const students = [
   { age: 40 },
 ];
 
-console.log(pickPropArray(students, 'name')); 
+const result = pickPropArray(students, 'name')
+console.log(result); 
