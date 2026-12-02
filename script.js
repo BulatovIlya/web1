@@ -87,7 +87,7 @@ function init() {
         this.init = function () {
             this.el.addEventListener('click', (event) => {
                 if (event.target.hasAttribute('data-open')) {
-                    event.target.hasAttribute('data-open');
+                    let parent = event.target.closest('[data-parent]');
                     this.toggleItems(parent);
                 }
             });
