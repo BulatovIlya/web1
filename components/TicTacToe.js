@@ -101,7 +101,15 @@ export const TicTacToe = {
    * Проверка на наличие пустых блоков
    * @returns {boolean} - true если есть пустые блоки, false - если нет
    */
-  checkHasEmptyBlocks() {
+    checkHasEmptyBlocks() {
+    for (let row = 0; row < this.matrix.length; row++) {
+      for (let col = 0; col < this.matrix[row].length; col++) {
+        if (this.matrix[row][col] === null) {
+          return true
+        }
+      }
+    }
+    return false
   },
 
   /**
@@ -115,7 +123,16 @@ export const TicTacToe = {
   /**
    * Сброс данных и очищение дом дерева
    */
-  restartGame() {
+   restartGame() {
+    this.isGameEnd = false
+    this.isXTurn = true
+    this.boxes.forEach(box => {
+      this.setBlockValue(box, true)
+      this.setBlockDom(box, true)
+    })
+    if (this.onMove) {
+      this.onMove(this.isXTurn)
+    }
   },
   
   /**
@@ -147,7 +164,13 @@ export const TicTacToe = {
    * @param {HTMLDivElement} target - ячейка в дом дереве
    * @param {boolean?} clear - если true - отчистить ячейку в матрице
    */
-  setBlockValue(target, clear) {
+    setBlockValue(target, clear) {
+    const [row, col] = this.getBlockPosition(target)
+    if (clear) {
+      this.matrix[row - 1][col - 1] = null
+    } else {
+      this.matrix[row - 1][col - 1] = this.getCurrentTurnValue()
+    }
   },
 
   /**
@@ -158,6 +181,11 @@ export const TicTacToe = {
    * @param {boolean?} clear - если true - отчистить target
    */
   setBlockDom(target, clear) {
+    if (clear) {
+      target.innerText = ''
+    } else {
+      target.innerText = this.getCurrentTurnValue()
+    }
   },
 
   /**
@@ -165,12 +193,18 @@ export const TicTacToe = {
    * @returns {string} Текущий ход 'X' или 'O'
    */
   getCurrentTurnValue() {
+    if (this.isXTurn) {
+      return 'X'
+    } else {
+      return 'O'
+    }
   },
 
   /**
    * Изменение текущего хода в данных
    */
-  changeTurnValue() {
+   changeTurnValue() {
+    this.isXTurn = !this.isXTurn
   },
 
   /**
@@ -197,5 +231,6 @@ export const TicTacToe = {
    * Установить статус об окончании игры
    */
   setGameEndStatus() {
+    this.isGameEnd = true
   }
 }
